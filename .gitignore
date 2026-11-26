@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+county-records/output/
+.DS_Store
+.streamlit/secrets.toml
+short_descriptions.md

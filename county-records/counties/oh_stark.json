@@ -1,0 +1,31 @@
+{
+  "county": "Stark County, OH",
+  "slug": "oh_stark",
+  "source": "Stark County Sheriff civil sales, published on the county's public ArcGIS server",
+  "url": "https://scgisa.starkcountyohio.gov/arcgis/rest/services/Sheriff/CivilSales/MapServer/0/query",
+  "public_page": "https://scgisa.starkcountyohio.gov/arcgis/rest/services/Sheriff/CivilSales/MapServer/0",
+  "where": "PENDING_SALE_DATE >= CURRENT_DATE OR COURT_FILING_DATE >= CURRENT_DATE - 90",
+  "page_size": 1000,
+  "timezone": "America/New_York",
+  "state": "OH",
+  "fields": {
+    "case_number": "CASE_NUMBER",
+    "parcel": "PARCEL_NUMBERS",
+    "address": "LOCATION",
+    "city": "CITY",
+    "sale_type": "SALE_TYPE",
+    "filing_date": "COURT_FILING_DATE",
+    "sale_date": "PENDING_SALE_DATE",
+    "status": "SALE_STATUS",
+    "appraised": "APPRAISED_VALUE",
+    "judgment": "JUDGEMENT_AMOUNT",
+    "cancelled_date": "CANCELLED_DATE",
+    "plaintiff": "PLAINTIFF"
+  },
+  "date_fields": ["filing_date", "sale_date", "cancelled_date"],
+  "record_types": {
+    "Bank Foreclosure": "foreclosure",
+    "Delinquent Tax": "tax_delinquent"
+  },
+  "watch": ["status", "sale_date", "appraised", "judgment", "cancelled_date"]
+}
