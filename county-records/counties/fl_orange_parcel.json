@@ -1,0 +1,83 @@
+{
+  "county": "Orange County, FL",
+  "slug": "fl_orange",
+  "timezone": "America/New_York",
+  "user_agent": "county-records-parcel-report/1.0",
+  "sources": {
+    "ocpa_parcels": {
+      "label": "OCPA parcels",
+      "url": "https://vgispublic.ocpafl.org/server/rest/services/DYNAMIC/Dynamic_Parcels/MapServer/3/query",
+      "date_tz": "America/New_York"
+    },
+    "ocpa_sales": {
+      "label": "OCPA sales",
+      "url": "https://vgispublic.ocpafl.org/server/rest/services/DYNAMIC/Dynamic_Layers/MapServer/14/query",
+      "order_by": "SALE_DATE DESC",
+      "date_tz": "America/New_York",
+      "optional": true
+    },
+    "county_parcels": {
+      "label": "Orange County open data parcels",
+      "url": "https://ocgis4.ocfl.net/arcgis/rest/services/AGOL_Open_Data/MapServer/56/query",
+      "date_tz": "UTC"
+    }
+  },
+  "lookup": {
+    "source": "ocpa_sales",
+    "where": "DOR_CODE IN ('1100','1700','1800','4100','4800') AND ZIP_CITY = 'ORLANDO' AND VAC_IMPR_CODE = 'I' AND SALE_AMT > 1000000",
+    "order_by": "SALE_DATE DESC, PARCEL"
+  },
+  "fields": [
+    ["parcel_id", "ocpa_parcels", "PARCEL"],
+    ["owner", "ocpa_parcels", ["NAME1", "NAME2"]],
+    ["owner_mailing_address", "ocpa_parcels", ["ADD1", "ADD2", "ADD3", "ADD4", "CITY", "STATE", "ZIP"]],
+    ["site_address", "ocpa_parcels", ["SITUS", "CITY_SITUS", "ZIP_SITUS"]],
+    ["property_name", "ocpa_parcels", "PROP_NAME"],
+    ["land_use_code", "ocpa_parcels", "DOR_CODE"],
+    ["land_use_description", "ocpa_sales", "DOR_DESCRITION"],
+    ["zoning", "ocpa_parcels", "ZONING_CODE"],
+    ["land_area_sqft", "ocpa_parcels", "LAND_QTY", "number"],
+    ["land_area_acres", "ocpa_parcels", "ACREAGE", "number"],
+    ["building_gross_area_sqft", "ocpa_parcels", "GROSS_AREA", "number"],
+    ["building_living_area_sqft", "ocpa_parcels", "LIVING_AREA", "number"],
+    ["stories", "ocpa_parcels", "STYS", "number"],
+    ["year_built", "ocpa_parcels", "AYB", "number"],
+    ["effective_year_built", "ocpa_parcels", "EYB", "number"],
+    ["land_value", "ocpa_parcels", "LAND_MKT", "number"],
+    ["building_value", "ocpa_parcels", "BLDG_MKT", "number"],
+    ["extra_features_value", "ocpa_parcels", "XFOB_MKT", "number"],
+    ["just_market_value", "ocpa_parcels", "TOTAL_MKT", "number"],
+    ["assessed_value", "ocpa_parcels", "TOTAL_ASSD", "number"],
+    ["taxable_value", "ocpa_parcels", "TAXABLE", "number"],
+    ["taxes", "ocpa_parcels", "TAXES", "number"],
+    ["prior_year_just_value", "ocpa_parcels", "PYJUST_VALUE", "number"],
+    ["last_sale_date", "ocpa_sales", "SALE_DATE", "date"],
+    ["last_sale_price", "ocpa_sales", "SALE_AMT", "number"],
+    ["last_sale_deed", "ocpa_sales", "DEED_DESCERITION"],
+    ["last_sale_qualification", "ocpa_sales", "SALE_DESCRIPTION"],
+    ["last_sale_instrument", "ocpa_sales", "INSTR_NUM"],
+    ["last_sale_grantor", "ocpa_sales", "GRANTOR"],
+    ["section_township_range", "ocpa_parcels", "SEC_TWN_RNG"],
+    ["neighborhood", "county_parcels", "NBHD_DESC"],
+    ["legal_description", null, null],
+    ["value_tax_year", null, null]
+  ],
+  "cross_checks": [
+    ["owner", "ocpa_parcels.NAME1", "county_parcels.NAME1"],
+    ["land use code", "ocpa_parcels.DOR_CODE", "county_parcels.DOR_CODE"],
+    ["zoning", "ocpa_parcels.ZONING_CODE", "county_parcels.ZONING_CODE"],
+    ["acreage", "ocpa_parcels.ACREAGE", "county_parcels.ACREAGE", "number"],
+    ["building gross area", "ocpa_parcels.GROSS_AREA", "county_parcels.GROSS_AREA", "number"],
+    ["year built", "ocpa_parcels.AYB", "county_parcels.AYB", "number"],
+    ["just market value", "ocpa_parcels.TOTAL_MKT", "county_parcels.TOTAL_MKT", "number"],
+    ["assessed value", "ocpa_parcels.TOTAL_ASSD", "county_parcels.TOTAL_ASSD", "number"],
+    ["last sale date", "ocpa_parcels.SALE_DATE", "county_parcels.SALE_DATE", "date"],
+    ["last sale date", "ocpa_parcels.SALE_DATE", "ocpa_sales.SALE_DATE", "date"],
+    ["last sale price", "ocpa_parcels.SALE_ADJ_VALUE", "ocpa_sales.ADJ_SALE_AMT", "number"],
+    ["land use code at sale", "ocpa_parcels.DOR_CODE", "ocpa_sales.DOR_CODE"]
+  ],
+  "not_published": {
+    "legal_description": "not in any public OCPA or county ArcGIS layer; it is on the OCPA parcel page and the recorded deed",
+    "value_tax_year": "the layers carry current and prior-year values but don't say which roll year 'current' is"
+  }
+}

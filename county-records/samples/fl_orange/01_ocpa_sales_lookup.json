@@ -1,0 +1,1 @@
+{"displayFieldName":"HS_NAME","fieldAliases":{"PARCEL":"PARCEL"},"fields":[{"name":"PARCEL","type":"esriFieldTypeString","alias":"PARCEL","length":15}],"features":[{"attributes":{"PARCEL":"292308013900540"}}],"exceededTransferLimit":true}

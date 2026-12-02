@@ -1,0 +1,22 @@
+{
+ "ocpa_sales_lookup": {
+  "url": "https://vgispublic.ocpafl.org/server/rest/services/DYNAMIC/Dynamic_Layers/MapServer/14/query?where=DOR_CODE+IN+%28%271100%27%2C%271700%27%2C%271800%27%2C%274100%27%2C%274800%27%29+AND+ZIP_CITY+%3D+%27ORLANDO%27+AND+VAC_IMPR_CODE+%3D+%27I%27+AND+SALE_AMT+%3E+1000000&outFields=PARCEL&returnGeometry=false&f=json&orderByFields=SALE_DATE+DESC%2C+PARCEL&resultRecordCount=1",
+  "fetched_at": "2026-12-02T16:39:48-05:00",
+  "raw_file": "raw/01_ocpa_sales_lookup.json"
+ },
+ "ocpa_parcels": {
+  "url": "https://vgispublic.ocpafl.org/server/rest/services/DYNAMIC/Dynamic_Parcels/MapServer/3/query?where=PARCEL+%3D+%27292308013900540%27&outFields=%2A&returnGeometry=false&f=json",
+  "fetched_at": "2026-12-02T16:39:49-05:00",
+  "raw_file": "raw/02_ocpa_parcels.json"
+ },
+ "ocpa_sales": {
+  "url": "https://vgispublic.ocpafl.org/server/rest/services/DYNAMIC/Dynamic_Layers/MapServer/14/query?where=PARCEL+%3D+%27292308013900540%27&outFields=%2A&returnGeometry=false&f=json&orderByFields=SALE_DATE+DESC",
+  "fetched_at": "2026-12-02T16:39:50-05:00",
+  "raw_file": "raw/03_ocpa_sales.json"
+ },
+ "county_parcels": {
+  "url": "https://ocgis4.ocfl.net/arcgis/rest/services/AGOL_Open_Data/MapServer/56/query?where=PARCEL+%3D+%27292308013900540%27&outFields=%2A&returnGeometry=false&f=json",
+  "fetched_at": "2026-12-02T16:39:51-05:00",
+  "raw_file": "raw/04_county_parcels.json"
+ }
+}
